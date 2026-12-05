@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kigali Community Services</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Kigali Community Services</h1>
+        <p>Report community problems and help improve Kigali.</p>
+
+        <h2>Submit a Service Request</h2>
+
+        <form action="/submit" method="POST">
+            <label>Problem Category</label>
+            <select name="category" required>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Damaged Roads">Damaged Roads</option>
+                <option value="Streetlights">Streetlights</option>
+                <option value="Waste Collection">Waste Collection</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter location" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Describe the problem" required></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+
+        <h2>Submitted Requests</h2>
+
+        {% for report in reports %}
+        <div class="report">
+            <strong>{{ report.category }}</strong>
+            <p>Location: {{ report.location }}</p>
+            <p>{{ report.description }}</p>
+        </div>
+        {% else %}
+        <p>No requests submitted yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
